@@ -1,0 +1,39 @@
+name: smart_parking
+description: Smart Parking App - Clean Architecture
+
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.0.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+
+  # UI
+  flutter_neumorphic_plus: ^3.0.0
+  cupertino_icons: ^1.0.2
+
+  # Maps
+  flutter_map: ^6.0.0
+  latlong2: ^0.9.1
+
+  # Scanner & Image
+  mobile_scanner: ^5.1.0
+  image_picker: ^1.1.2
+
+  # API
+  http: ^1.2.0
+
+  # Local storage
+  shared_preferences: ^2.2.3
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/

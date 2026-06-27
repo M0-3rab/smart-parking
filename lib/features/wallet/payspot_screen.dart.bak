@@ -1,0 +1,103 @@
+import 'package:flutter/material.dart';
+import 'package:smart_parking/features/wallet/transaction_history_screen.dart';
+import 'package:smart_parking/features/wallet/request_screen.dart';
+import 'package:smart_parking/features/wallet/transfer_screen.dart';
+import 'package:smart_parking/features/wallet/top_up_screen.dart';
+
+// ═══════════════════════════════════════════════════════════
+// PAYSPOT SCREEN
+// ═══════════════════════════════════════════════════════════
+class PayspotScreen extends StatelessWidget {
+  const PayspotScreen({super.key});
+  static const Color brandColor = Color(0xFF334E77);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF5F5F5),
+      body: SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              const SizedBox(height: 20),
+              _header(context, "PAYSPOT"),
+              const SizedBox(height: 40),
+              const Text("Your Balance", style: TextStyle(color: Colors.grey, fontSize: 14)),
+              const Text("EGP50.00", style: TextStyle(fontSize: 36, fontWeight: FontWeight.bold, color: brandColor)),
+              const SizedBox(height: 30),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                padding: const EdgeInsets.symmetric(vertical: 20),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25)),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceAround,
+                  children: [
+                    _menuBtn(context, Icons.add, "Top Up", const TopUpScreen()),
+                    _menuBtn(context, Icons.arrow_upward, "Transfer", const TransferScreen()),
+                    _menuBtn(context, Icons.arrow_downward, "Request", const RequestScreen()),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 25),
+              Container(
+                margin: const EdgeInsets.symmetric(horizontal: 20),
+                decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(25)),
+                child: Column(children: [
+                  ListTile(
+                    title: const Text("Transaction History", style: TextStyle(fontWeight: FontWeight.bold)),
+                    trailing: const Icon(Icons.arrow_forward_ios, size: 16, color: brandColor),
+                    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TransactionHistoryScreen())),
+                  ),
+                  const Divider(height: 1),
+                  _txItem("Zubaidah Aini", "-EGP20.000"),
+                  _txItem("Zubaidah Aini", "-EGP20.000"),
+                  _txItem("Zubaidah Aini", "-EGP20.000"),
+                  TextButton(
+                    onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TransactionHistoryScreen())),
+                    child: const Text("See More", style: TextStyle(color: brandColor, fontWeight: FontWeight.bold)),
+                  ),
+                ]),
+              ),
+              const SizedBox(height: 20),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _header(BuildContext context, String title) => Padding(
+    padding: const EdgeInsets.symmetric(horizontal: 10),
+    child: Row(children: [
+      IconButton(icon: const Icon(Icons.arrow_back_ios, color: brandColor), onPressed: () => Navigator.pop(context)),
+      Expanded(child: Center(child: Container(
+        width: 300, height: 60, margin: const EdgeInsets.only(right: 48),
+        alignment: Alignment.center,
+        decoration: BoxDecoration(color: brandColor, borderRadius: BorderRadius.circular(30)),
+        child: Text(title, style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold)),
+      ))),
+    ]),
+  );
+
+  Widget _menuBtn(BuildContext context, IconData icon, String label, Widget screen) => GestureDetector(
+    onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => screen)),
+    child: Column(children: [
+      Container(padding: const EdgeInsets.all(12), decoration: BoxDecoration(color: brandColor, borderRadius: BorderRadius.circular(15)),
+          child: Icon(icon, color: Colors.white, size: 28)),
+      const SizedBox(height: 8),
+      Text(label, style: const TextStyle(fontSize: 12, color: Colors.grey)),
+    ]),
+  );
+
+  Widget _txItem(String name, String amount) => ListTile(
+    leading: const CircleAvatar(backgroundColor: brandColor, child: Icon(Icons.receipt_long, color: Colors.white, size: 20)),
+    title: Text(name, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14)),
+    subtitle: const Text("Transfer\n09 Dec 2024", style: TextStyle(fontSize: 10)),
+    trailing: Text(amount, style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.redAccent)),
+    isThreeLine: true,
+  );
+}
+
+// ═══════════════════════════════════════════════════════════
+// TRANSFER SCREEN
+// ═══════════════════════════════════════════════════════════
